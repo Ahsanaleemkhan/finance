@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Finance Manager — Professional personal and project finance management application">
+  <meta name="theme-color" content="#0d0d1a">
+  <title>Finance Manager — Professional Financial Dashboard</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- SheetJS (XLSX) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- jsPDF + AutoTable -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.7.0/dist/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+
+<!-- ============================================================
+     SIDEBAR OVERLAY (Mobile)
+     ============================================================ -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<!-- ============================================================
+     SIDEBAR
+     ============================================================ -->
+<aside class="sidebar" id="sidebar">
+  <!-- Logo -->
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    </div>
+    <div class="sidebar-logo-text">FinanceManager</div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="sidebar-nav" id="sidebar-nav">
+    <div class="sidebar-section-label">Main</div>
+
+    <div class="nav-item active" data-page="dashboard" data-label="Dashboard">
+      <div class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+      <span class="nav-item-text">Dashboard</span>
+    </div>
+
+    <div class="sidebar-section-label">Finance</div>
+
+    <div class="nav-item" data-page="projects" data-label="Projects">
+      <div class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div>
+      <span class="nav-item-text">Projects</span>
+    </div>
+
+    <div class="nav-item" data-page="payments" data-label="Payments">
+      <div class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+      <span class="nav-item-text">Payments</span>
+    </div>
+
+    <div class="nav-item" data-page="expenses" data-label="Expenses">
+      <div class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+      <span class="nav-item-text">Expenses</span>
+    </div>
+
+    <div class="sidebar-section-label">Social</div>
+
+    <div class="nav-item" data-page="friends" data-label="Shared Expenses">
+      <div class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <span class="nav-item-text">Shared Expenses</span>
+    </div>
+
+    <div class="nav-item" data-page="liabilities" data-label="Liabilities">
+      <div class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <span class="nav-item-text">Liabilities</span>
+    </div>
+
+    <div class="sidebar-section-label">Analytics</div>
+
+    <div class="nav-item" data-page="transactions" data-label="Transactions">
+      <div class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+      <span class="nav-item-text">Transactions</span>
+    </div>
+
+    <div class="nav-item" data-page="reports" data-label="Reports">
+      <div class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div>
+      <span class="nav-item-text">Reports</span>
+    </div>
+
+    <div class="nav-item" data-page="calendar" data-label="Calendar">
+      <div class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <span class="nav-item-text">Calendar</span>
+    </div>
+
+    <div class="sidebar-section-label">Planning</div>
+
+    <div class="nav-item" data-page="budget" data-label="Budget Planner">
+      <div class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><polyline points="7 13 10 10 13 13 17 8"/></svg></div>
+      <span class="nav-item-text">Budget Planner</span>
+    </div>
+
+    <div class="nav-item" data-page="recurring" data-label="Recurring Expenses">
+      <div class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+      <span class="nav-item-text">Recurring Expenses</span>
+    </div>
+
+    <div class="sidebar-section-label">Work</div>
+
+    <div class="nav-item" data-page="jobs" data-label="Salary Jobs">
+      <div class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <span class="nav-item-text">Salary Jobs</span>
+    </div>
+
+    <div class="nav-item" data-page="work" data-label="Work Boards">
+      <div class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="15" x2="12" y2="15"/></svg></div>
+      <span class="nav-item-text">Work Boards</span>
+    </div>
+
+    <div class="sidebar-section-label">System</div>
+
+        <div class="nav-item" data-page="advisor" data-label="AI Advisor">
+      <div class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg></div>
+      <span class="nav-item-text">AI Advisor</span>
+    </div>
+<div class="nav-item" data-page="settings" data-label="Settings">
+      <div class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+      <span class="nav-item-text">Settings</span>
+    </div>
+  </nav>
+
+  <!-- Footer: collapse button -->
+  <div class="sidebar-footer">
+    <button class="sidebar-collapse-btn" id="sidebar-collapse-btn">
+      <span class="collapse-btn-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></span>
+      <span class="collapse-btn-text">Collapse</span>
+    </button>
+  </div>
+</aside>
+
+<!-- ============================================================
+     MAIN WRAPPER
+     ============================================================ -->
+<div class="main-wrapper" id="main-wrapper">
+
+  <!-- TOPBAR -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <div>
+        <div class="page-title" id="page-title">Dashboard</div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <!-- Global Search -->
+      <div class="global-search">
+        <span class="global-search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        <input type="text" id="global-search-input" placeholder="Search everything…" autocomplete="off">
+        <div class="search-results-dropdown hidden" id="global-search-results"></div>
+      </div>
+
+      <!-- Notification Button -->
+      <button class="topbar-btn" id="notif-btn" aria-label="Notifications">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="notification-dot" id="notif-dot" style="display:none"></div>
+      </button>
+
+      <!-- Theme Toggle -->
+      <button class="theme-toggle" id="theme-toggle-btn">
+        <span id="theme-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+        <span id="theme-label">Light</span>
+      </button>
+
+      <!-- Logout Button (only shows when running via server) -->
+      <button class="topbar-btn" id="logout-btn" title="Sign Out" onclick="handleLogout()" style="display:none;color:var(--danger-400)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- NOTIFICATION PANEL -->
+  <div class="notification-panel" id="notification-panel">
+    <div class="notification-panel-header">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;vertical-align:middle"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Notifications</h3>
+      <div style="display:flex;gap:var(--space-2)">
+        <button class="btn btn-ghost btn-sm" id="notif-mark-all">Mark all read</button>
+        <button class="btn btn-outline-danger btn-sm" id="notif-clear-all">Clear</button>
+      </div>
+    </div>
+    <div class="notification-list" id="notification-list"></div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="main-content">
+
+    <!-- ══════════════════════════════════════════════════════
+         DASHBOARD SECTION
+         ══════════════════════════════════════════════════════ -->
+    <section class="page-section active" id="section-dashboard">
+      <!-- Stats Grid -->
+      <div class="stats-grid" id="stats-grid"></div>
+
+      <!-- Project Summary Pills -->
+      <div id="proj-summary" style="margin-bottom:var(--space-6)"></div>
+
+      <!-- Work Boards + Jobs Preview -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-bottom:var(--space-6)">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3)">
+            <h4 style="margin:0;font-size:var(--text-base);display:flex;align-items:center;gap:6px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              Open Work Boards
+            </h4>
+            <button onclick="App.navigateTo('work')" class="btn btn-ghost btn-sm" style="font-size:11px">View All</button>
+          </div>
+          <div id="dash-work-boards"></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3)">
+            <h4 style="margin:0;font-size:var(--text-base);display:flex;align-items:center;gap:6px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              Salary Jobs
+            </h4>
+            <button onclick="App.navigateTo('jobs')" class="btn btn-ghost btn-sm" style="font-size:11px">View All</button>
+          </div>
+          <div id="dash-jobs"></div>
+        </div>
+      </div>
+
+      <!-- Budget Alerts Widget -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-bottom:var(--space-6)">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3)">
+            <h4 style="margin:0;font-size:var(--text-base);display:flex;align-items:center;gap:6px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="7 13 10 10 13 13 17 8"/></svg>
+              Budget Alerts
+            </h4>
+            <button onclick="App.navigateTo('budget')" class="btn btn-ghost btn-sm" style="font-size:11px">Manage →</button>
+          </div>
+          <div id="dash-budget-alerts"><div style="color:var(--text-muted);font-size:var(--text-sm);padding:var(--space-2)">Loading…</div></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3)">
+            <h4 style="margin:0;font-size:var(--text-base);display:flex;align-items:center;gap:6px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              Recurring This Month
+            </h4>
+            <button onclick="App.navigateTo('recurring')" class="btn btn-ghost btn-sm" style="font-size:11px">Manage →</button>
+          </div>
+          <div id="dash-recurring-status"><div style="color:var(--text-muted);font-size:var(--text-sm);padding:var(--space-2)">Loading…</div></div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="charts-grid" style="margin-bottom:var(--space-4)">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div class="chart-card-title">Income vs Expenses</div>
+            <span class="badge badge-primary">Last 6 Months</span>
+          </div>
+          <div class="chart-container" style="height:240px">
+            <canvas id="chart-income-expense"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div class="chart-card-title">Cash Flow Trend</div>
+            <span class="badge badge-info">Net Monthly</span>
+          </div>
+          <div class="chart-container" style="height:240px">
+            <canvas id="chart-cash-flow"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="charts-grid" style="margin-bottom:var(--space-6)">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div class="chart-card-title">Project Progress</div>
+          </div>
+          <div class="chart-container" style="height:220px">
+            <canvas id="chart-project-progress"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div class="chart-card-title">Financial Distribution</div>
+          </div>
+          <div class="chart-container" style="height:220px">
+            <canvas id="chart-liability"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom row: Activity + Deadlines + Health -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 320px;gap:var(--space-4)">
+        <!-- Recent Activity -->
+        <div class="card">
+          <div class="section-header" style="margin-bottom:var(--space-4)">
+            <h3 style="font-size:var(--text-base)">Recent Activity</h3>
+            <button class="btn btn-ghost btn-sm" onclick="App.navigateTo('transactions')">View All →</button>
+          </div>
+          <div id="recent-activity"></div>
+        </div>
+
+        <!-- Upcoming Deadlines -->
+        <div class="card">
+          <div class="section-header" style="margin-bottom:var(--space-4)">
+            <h3 style="font-size:var(--text-base)">Upcoming Deadlines</h3>
+            <button class="btn btn-ghost btn-sm" onclick="App.navigateTo('calendar')">Calendar →</button>
+          </div>
+          <div id="upcoming-deadlines"></div>
+        </div>
+
+        <!-- Friend Settlement + Health Score -->
+        <div class="flex flex-col gap-4">
+          <div class="card">
+            <h3 style="font-size:var(--text-base);margin-bottom:var(--space-4)">Friend Balances</h3>
+            <div class="chart-container" style="height:160px">
+              <canvas id="chart-friend-settlement"></canvas>
+            </div>
+          </div>
+          <div class="card" style="text-align:center">
+            <h3 style="font-size:var(--text-base);margin-bottom:var(--space-4)">Financial Health</h3>
+            <div id="health-score-ring" style="display:flex;justify-content:center"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         PROJECTS SECTION
+         ══════════════════════════════════════════════════════ -->
+    <section class="page-section" id="section-projects">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Projects</h2>
+          <p>Manage all your client projects and track payments</p>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-ghost btn-sm" onclick="Exporter.exportProjects('csv')">CSV</button>
+          <button class="btn btn-ghost btn-sm" onclick="Exporter.exportProjects('xlsx')">Excel</button>
+          <button class="btn btn-ghost btn-sm" onclick="Exporter.exportProjects('pdf')">PDF</button>
+          <button class="btn btn-primary" onclick="Projects.openModal()">+ New Project</button>
+        </div>
+      </div>
+
+      <!-- Bulk actions bar -->
+      <div class="bulk-actions-bar" id="projects-bulk-bar">
+        <span class="bulk-actions-count" id="projects-bulk-count">0 selected</span>
+        <button class="btn btn-danger btn-sm" onclick="Projects.bulkDelete()">Delete Selected</button>
+        <button class="btn btn-ghost btn-sm" onclick="Projects.bulkExport()">📥 Export Selected</button>
+        <button class="btn btn-ghost btn-sm" onclick="Projects.selectAll(false)">Clear</button>
+      </div>
+
+      <div class="table-container">
+        <!-- Toolbar -->
+        <div class="table-toolbar">
+          <div class="table-toolbar-left">
+            <div class="table-search">
+              <span class="table-search-icon">🔍</span>
+              <input type="text" id="proj-search" placeholder="Search projects…" oninput="Projects.setSearch(this.value)">
+            </div>
+            <select class="table-filter" id="proj-status-filter" onchange="Projects.setStatus(this.value)">
+              <option value="">All Status</option>
+              <option value="pending">Pending</option>
+              <option value="in-progress">In Progress</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="table-toolbar-right">
+            <span class="text-sm text-muted" id="projects-count"></span>
+            <label>
+              <input type="checkbox" onchange="Projects.selectAll(this.checked)"> All
+            </label>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="data-table-wrapper">
+          <table class="data-table" id="projects-table">
+            <thead>
+              <tr>
+                <th style="width:36px"></th>
+                <th class="sortable" onclick="Projects.setSort('name')">Project ↕</th>
+                <th class="sortable" onclick="Projects.setSort('clientName')">Client ↕</th>
+                <th class="sortable" onclick="Projects.setSort('totalValue')">Total Value ↕</th>
+                <th class="sortable" onclick="Projects.setSort('amountReceived')">Received ↕</th>
+                <th>Progress</th>
+                <th class="sortable" onclick="Projects.setSort('deadline')">Deadline ↕</th>
+                <th class="sortable" onclick="Projects.setSort('status')">Status ↕</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="projects-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Footer -->
+        <div class="table-footer">
+          <span class="table-info" id="projects-info"></span>
+          <div class="pagination" id="projects-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         PAYMENTS SECTION
+         ══════════════════════════════════════════════════════ -->
+    <section class="page-section" id="section-payments">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Payments</h2>
+          <p>Track all payments received from clients</p>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-ghost btn-sm" onclick="Exporter.exportPayments('csv')">CSV</button>
+          <button class="btn btn-ghost btn-sm" onclick="Exporter.exportPayments('xlsx')">Excel</button>
+          <button class="btn btn-primary" onclick="Payments.openModal()">+ Record Payment</button>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div style="display:flex;gap:var(--space-4);margin-bottom:var(--space-4);flex-wrap:wrap">
+        <div class="stat-card success" style="flex:1;min-width:180px">
+          <div class="stat-label">Total Received</div>
+          <div class="stat-value text-success" id="payments-total" style="font-size:var(--text-2xl)">₨ 0</div>
+        </div>
+        <div class="stat-card primary" style="flex:1;min-width:180px">
+          <div class="stat-label">Payment Records</div>
+          <div class="stat-value" id="payments-count" style="font-size:var(--text-2xl)">0</div>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <div class="table-toolbar">
+          <div class="table-toolbar-left">
+            <div class="table-search">
+              <span class="table-search-icon">🔍</span>
+              <input type="text" placeholder="Search payments…" oninput="Payments.setSearch(this.value)">
+            </div>
+            <select class="table-filter" id="payments-project-filter" onchange="Payments.setProject(this.value)">
+              <option value="">All Projects</option>
+            </select>
+          </div>
+          <div class="table-toolbar-right">
+            <span class="text-sm text-muted" id="payments-count"></span>
+          </div>
+        </div>
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="sortable" onclick="Payments.goToPage(1)">Project</th>
+                <th class="sortable">Amount</th>
+                <th class="sortable">Date</th>
+                <th>Method</th>
+                <th>Reference</th>
+                <th>Notes</th>
+                <th>Added</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="payments-tbody"></tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <span class="table-info" id="payments-info"></span>
+          <div class="pagination" id="payments-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         EXPENSES SECTION
+         ══════════════════════════════════════════════════════ -->
+    <section class="page-section" id="section-expenses">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Personal Expenses</h2>
+          <p>Track and categorize your personal spending</p>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-ghost btn-sm" onclick="Exporter.exportExpenses('csv')">CSV</button>
+          <button class="btn btn-ghost btn-sm" onclick="Exporter.exportExpenses('xlsx')">Excel</button>
+          <button class="btn btn-primary" onclick="Expenses.openModal()">+ Add Expense</button>
+        </div>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="stats-grid" style="margin-bottom:var(--space-4)">
+        <div class="stat-card danger">
+          <div class="stat-label">Total Expenses</div>
+          <div class="stat-value text-danger" id="exp-total" style="font-size:var(--text-2xl)">₨ 0</div>
+        </div>
+        <div class="stat-card warning">
+          <div class="stat-label">This Month</div>
+          <div class="stat-value text-warning" id="exp-month-total" style="font-size:var(--text-2xl)">₨ 0</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:var(--space-4)">
+        <!-- Expense Table -->
+        <div class="table-container">
+          <div class="table-toolbar">
+            <div class="table-toolbar-left">
+              <div class="table-search">
+                <span class="table-search-icon">🔍</span>
+                <input type="text" placeholder="Search expenses…" oninput="Expenses.setSearch(this.value)">
+              </div>
+              <select class="table-filter" id="exp-cat-filter" onchange="Expenses.setCategory(this.value)"></select>
+              <input type="month" class="table-filter" id="exp-month-filter" onchange="Expenses.setMonth(this.value)" style="padding:8px 12px">
+            </div>
+            <div class="table-toolbar-right">
+              <span class="text-sm text-muted" id="exp-count"></span>
+            </div>
+          </div>
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Amount</th>
+                  <th>Date</th>
+                  <th>Category</th>
+                  <th>Description</th>
+                  <th>Added</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="expenses-tbody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span class="table-info" id="expenses-info"></span>
+            <div class="pagination" id="expenses-pagination"></div>
+          </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div class="flex flex-col gap-4">
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div class="chart-card-title">By Category</div>
+            </div>
+            <div class="chart-container" style="height:200px">
+              <canvas id="chart-expense-category"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <h4 style="margin-bottom:var(--space-4);font-size:var(--text-base)">Category Breakdown</h4>
+            <div id="exp-categories"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         FRIENDS / SHARED EXPENSES
+         ══════════════════════════════════════════════════════ -->
+    <section class="page-section" id="section-friends">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Shared Expenses</h2>
+          <p>Split expenses and settle up with friends</p>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="Friends.openModal()">+ New Event</button>
+        </div>
+      </div>
+
+      <!-- Summary + Global Settlement -->
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:var(--space-4);margin-bottom:var(--space-4)">
+        <div style="display:flex;gap:var(--space-4);flex-wrap:wrap">
+          <div class="stat-card primary" style="flex:1">
+            <div class="stat-label">Total Shared</div>
+            <div class="stat-value" id="friends-total" style="font-size:var(--text-2xl)">₨ 0</div>
+          </div>
+          <div class="stat-card accent" style="flex:1">
+            <div class="stat-label">Events</div>
+            <div class="stat-value" id="friends-count" style="font-size:var(--text-2xl)">0</div>
+          </div>
+        </div>
+        <div class="card">
+          <h4 style="margin-bottom:var(--space-3);font-size:var(--text-sm)">Overall Balances</h4>
+          <div id="friends-global-settlement"></div>
+        </div>
+      </div>
+
+      <!-- Events List -->
+      <div style="margin-bottom:var(--space-4)">
+        <div class="table-toolbar" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);margin-bottom:var(--space-3)">
+          <div class="table-search">
+            <span class="table-search-icon">🔍</span>
+            <input type="text" placeholder="Search events…" oninput="Friends.setSearch(this.value)">
+          </div>
+        </div>
+        <div id="friends-event-list"></div>
+        <div class="pagination" id="friends-pagination" style="justify-content:center;margin-top:var(--space-4)"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         LIABILITIES SECTION
+         ══════════════════════════════════════════════════════ -->
+    <section class="page-section" id="section-liabilities">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Liabilities</h2>
+          <p>Track money you owe and money owed to you</p>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-ghost btn-sm" onclick="Exporter.exportLiabilities('xlsx')">Excel</button>
+          <button class="btn btn-primary" id="liab-add-btn" onclick="Liabilities.openModal()">+ Add Debt</button>
+        </div>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="stats-grid" style="margin-bottom:var(--space-4)">
+        <div class="stat-card danger">
+          <div class="stat-label">Total I Owe</div>
+          <div class="stat-value text-danger" id="liab-total-owe" style="font-size:var(--text-2xl)">₨ 0</div>
+        </div>
+        <div class="stat-card success">
+          <div class="stat-label">Owed To Me</div>
+          <div class="stat-value text-success" id="liab-total-receive" style="font-size:var(--text-2xl)">₨ 0</div>
+        </div>
+        <div class="stat-card primary">
+          <div class="stat-label">Net Balance</div>
+          <div id="liab-net-balance" class="font-mono font-bold" style="font-size:var(--text-2xl)">₨ 0</div>
+          <div class="stat-label" id="liab-net-label"></div>
+        </div>
+      </div>
+
+      <!-- Tab buttons -->
+      <div class="tabs" style="margin-bottom:var(--space-4)">
+        <button class="tab-btn liab-tab-btn active" data-tab="owe" onclick="Liabilities.switchTab('owe')">Money I Owe</button>
+        <button class="tab-btn liab-tab-btn" data-tab="receivable" onclick="Liabilities.switchTab('receivable')">Owed To Me</button>
+      </div>
+
+      <div class="table-container">
+        <div class="table-toolbar">
+          <div class="table-toolbar-left">
+            <div class="table-search">
+              <span class="table-search-icon">🔍</span>
+              <input type="text" placeholder="Search…" oninput="Liabilities.setSearch(this.value)">
+            </div>
+            <select class="table-filter" onchange="Liabilities.setStatus(this.value)">
+              <option value="">All Status</option>
+              <option value="unpaid">Unpaid</option>
+              <option value="partial">Partial</option>
+              <option value="paid">Paid</option>
+            </select>
+          </div>
+          <div class="table-toolbar-right">
+            <span class="text-sm text-muted" id="liab-count"></span>
+            <span class="font-mono text-sm font-semibold" id="liab-tab-total"></span>
+          </div>
+        </div>
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Person</th>
+                <th id="liab-amount-header">Amount</th>
+                <th>Date</th>
+                <th>Reason</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Added</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="liab-tbody"></tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <span class="table-info" id="liab-info"></span>
+          <div class="pagination" id="liab-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         TRANSACTIONS SECTION
+         ══════════════════════════════════════════════════════ -->
+    <section class="page-section" id="section-transactions">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Transaction Log</h2>
+          <p>Centralized history of all financial activities</p>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-ghost btn-sm" onclick="Transactions.exportAll('csv')">CSV</button>
+          <button class="btn btn-ghost btn-sm" onclick="Transactions.exportAll('xlsx')">Excel</button>
+          <button class="btn btn-ghost btn-sm" onclick="Transactions.exportAll('pdf')">PDF</button>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="stats-grid" style="margin-bottom:var(--space-4)">
+        <div class="stat-card success"><div class="stat-label">Total In</div><div class="stat-value text-success" id="txn-total-in" style="font-size:var(--text-xl)">₨ 0</div></div>
+        <div class="stat-card danger"><div class="stat-label">Total Out</div><div class="stat-value text-danger" id="txn-total-out" style="font-size:var(--text-xl)">₨ 0</div></div>
+        <div class="stat-card primary"><div class="stat-label">Net</div><div id="txn-net" class="font-mono font-bold" style="font-size:var(--text-xl)">₨ 0</div></div>
+        <div class="stat-card accent"><div class="stat-label">Records</div><div id="txn-count" style="font-size:var(--text-xl)">0</div></div>
+      </div>
+
+      <!-- Advanced Filters -->
+      <div class="filter-bar">
+        <label>Filters:</label>
+        <input type="text" id="txn-search" placeholder="Search…" oninput="Transactions.setSearch(this.value)" style="padding:7px 12px;background:var(--bg-elevated);border:1px solid var(--border-color);border-radius:var(--radius-lg);color:var(--text-primary);font-size:var(--text-sm);outline:none">
+        <select id="txn-type-filter" onchange="Transactions.setType(this.value)" style="padding:7px 12px;background:var(--bg-elevated);border:1px solid var(--border-color);border-radius:var(--radius-lg);color:var(--text-primary);font-size:var(--text-sm);outline:none">
+          <option value="">All Types</option>
+          <option value="payment">Payment</option>
+          <option value="expense">Expense</option>
+          <option value="liability">Liability</option>
+          <option value="receivable">Receivable</option>
+          <option value="settlement">Settlement</option>
+          <option value="friend-expense">Shared Expense</option>
+        </select>
+        <input type="date" id="txn-date-from" onchange="Transactions.setDateFrom(this.value)" style="padding:7px 12px;background:var(--bg-elevated);border:1px solid var(--border-color);border-radius:var(--radius-lg);color:var(--text-primary);font-size:var(--text-sm);outline:none">
+        <input type="date" id="txn-date-to" onchange="Transactions.setDateTo(this.value)" style="padding:7px 12px;background:var(--bg-elevated);border:1px solid var(--border-color);border-radius:var(--radius-lg);color:var(--text-primary);font-size:var(--text-sm);outline:none">
+        <input type="number" id="txn-amount-min" placeholder="Min amount" oninput="Transactions.setAmountMin(this.value)" style="width:110px;padding:7px 12px;background:var(--bg-elevated);border:1px solid var(--border-color);border-radius:var(--radius-lg);color:var(--text-primary);font-size:var(--text-sm);outline:none">
+        <input type="number" id="txn-amount-max" placeholder="Max amount" oninput="Transactions.setAmountMax(this.value)" style="width:110px;padding:7px 12px;background:var(--bg-elevated);border:1px solid var(--border-color);border-radius:var(--radius-lg);color:var(--text-primary);font-size:var(--text-sm);outline:none">
+        <button class="btn btn-ghost btn-sm" onclick="Transactions.clearFilters()">Clear</button>
+      </div>
+
+      <div class="table-container">
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th class="sortable" onclick="Transactions.setSort('description')">Description ↕</th>
+                <th class="sortable" onclick="Transactions.setSort('amount')">Amount ↕</th>
+                <th class="sortable" onclick="Transactions.setSort('date')">Date ↕</th>
+                <th>Reference</th>
+                <th>Added</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="txn-tbody"></tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <span class="table-info" id="txn-info"></span>
+          <div class="pagination" id="txn-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         REPORTS SECTION
+         ══════════════════════════════════════════════════════ -->
+    <section class="page-section" id="section-reports">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Reports &amp; Analytics</h2>
+          <p>Financial insights and performance analysis</p>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-ghost btn-sm" onclick="Reports.generatePDF()">Print / PDF</button>
+        </div>
+      </div>
+
+      <!-- Period selector -->
+      <div style="display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap;margin-bottom:var(--space-5)">
+        <div class="report-period-selector" style="margin-bottom:0">
+          <button class="period-btn" data-period="daily"     onclick="Reports.setPeriod('daily')">Daily</button>
+          <button class="period-btn active" data-period="monthly"   onclick="Reports.setPeriod('monthly')">Monthly</button>
+          <button class="period-btn" data-period="weekly"    onclick="Reports.setPeriod('weekly')">Weekly</button>
+          <button class="period-btn" data-period="quarterly" onclick="Reports.setPeriod('quarterly')">Quarterly</button>
+          <button class="period-btn" data-period="yearly"    onclick="Reports.setPeriod('yearly')">Yearly</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:var(--space-2)">
+          <button class="btn btn-ghost btn-sm" onclick="Reports.changeYear(-1)">◀</button>
+          <span id="rpt-year" style="font-weight:700;min-width:50px;text-align:center"></span>
+          <button class="btn btn-ghost btn-sm" onclick="Reports.changeYear(1)">▶</button>
+        </div>
+        <select id="rpt-month-select" class="table-filter"></select>
+        <span class="badge badge-primary" id="report-period-label"></span>
+      </div>
+
+      <!-- KPI Row -->
+      <div class="stats-grid" style="margin-bottom:var(--space-4)">
+        <div class="stat-card success"><div class="stat-label">Income</div><div class="stat-value text-success" id="rpt-income" style="font-size:var(--text-xl)">₨ 0</div></div>
+        <div class="stat-card danger"><div class="stat-label">Expenses</div><div class="stat-value text-danger" id="rpt-expenses" style="font-size:var(--text-xl)">₨ 0</div></div>
+        <div class="stat-card accent"><div class="stat-label">Shared</div><div class="stat-value" id="rpt-shared" style="font-size:var(--text-xl)">₨ 0</div></div>
+        <div class="stat-card primary"><div class="stat-label">Net Cash Flow</div><div id="rpt-net-flow" class="font-mono font-bold text-2xl">₨ 0</div></div>
+        <div class="stat-card warning"><div class="stat-label">New Liabilities</div><div class="stat-value text-warning" id="rpt-liab" style="font-size:var(--text-xl)">₨ 0</div></div>
+        <div class="stat-card info"><div class="stat-label">New Receivables</div><div class="stat-value text-info" id="rpt-receivable" style="font-size:var(--text-xl)">₨ 0</div></div>
+      </div>
+
+      <!-- Charts -->
+      <div class="charts-grid" style="margin-bottom:var(--space-4)">
+        <div class="chart-card">
+          <div class="chart-card-header"><div class="chart-card-title">Income vs Expenses</div></div>
+          <div class="chart-container" style="height:250px"><canvas id="chart-rpt-income-expense"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header"><div class="chart-card-title">Cash Flow</div></div>
+          <div class="chart-container" style="height:250px"><canvas id="chart-rpt-cash-flow"></canvas></div>
+        </div>
+      </div>
+      <div class="chart-card" style="margin-bottom:var(--space-4)">
+        <div class="chart-card-header"><div class="chart-card-title">Multi-Line Trend</div></div>
+        <div class="chart-container" style="height:250px"><canvas id="chart-rpt-trend"></canvas></div>
+      </div>
+
+      <!-- Analysis Tables -->
+      <div class="two-col-grid" style="gap:var(--space-4)">
+        <div class="card">
+          <h4 style="margin-bottom:var(--space-4);font-size:var(--text-base)">Expense Breakdown</h4>
+          <div id="rpt-expense-breakdown"></div>
+        </div>
+        <div class="flex flex-col gap-4">
+          <div class="card">
+            <h4 style="margin-bottom:var(--space-3);font-size:var(--text-base)">Outstanding Payments</h4>
+            <div id="rpt-outstanding"></div>
+          </div>
+          <div class="card">
+            <h4 style="margin-bottom:var(--space-3);font-size:var(--text-base)">Upcoming Deadlines</h4>
+            <div id="rpt-deadlines"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         CALENDAR SECTION
+         ══════════════════════════════════════════════════════ -->
+    <section class="page-section" id="section-calendar">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Calendar</h2>
+          <p>Visual overview of all events, deadlines, and payments</p>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-ghost btn-sm" onclick="Calendar.goToToday()">Today</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 280px;gap:var(--space-4)">
+        <!-- Calendar -->
+        <div class="calendar-wrapper">
+          <div class="calendar-header">
+            <button class="btn btn-ghost btn-sm" onclick="Calendar.prevMonth()">◀</button>
+            <h3 class="calendar-title" id="calendar-title">June 2026</h3>
+            <button class="btn btn-ghost btn-sm" onclick="Calendar.nextMonth()">▶</button>
+          </div>
+          <!-- Day headers -->
+          <div class="calendar-grid" id="calendar-day-headers">
+            <div class="calendar-day-header">Mon</div>
+            <div class="calendar-day-header">Tue</div>
+            <div class="calendar-day-header">Wed</div>
+            <div class="calendar-day-header">Thu</div>
+            <div class="calendar-day-header">Fri</div>
+            <div class="calendar-day-header">Sat</div>
+            <div class="calendar-day-header">Sun</div>
+          </div>
+          <div class="calendar-grid" id="calendar-grid"></div>
+        </div>
+
+        <!-- Day sidebar -->
+        <div class="card" id="calendar-sidebar" style="height:fit-content;position:sticky;top:80px"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         BUDGET PLANNER SECTION
+         ══════════════════════════════════════════════════════ -->
+    <section class="page-section" id="section-budget">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Budget Planner</h2>
+          <p>Set monthly spending limits per category — get warned before you overspend</p>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-ghost" onclick="Budget.changeMonth(-1)">‹ Prev</button>
+          <span class="btn btn-outline" id="budget-month-display" style="cursor:default;min-width:140px;text-align:center"></span>
+          <button class="btn btn-ghost" onclick="Budget.changeMonth(1)">Next ›</button>
+          <button class="btn btn-primary" onclick="Budget.openModal()">+ Set Budget</button>
+        </div>
+      </div>
+
+      <!-- Summary bar -->
+      <div class="card" style="margin-bottom:var(--space-5)">
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:var(--space-4);align-items:center">
+          <div>
+            <div style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:2px">Total Budget</div>
+            <div style="font-weight:700;font-size:var(--text-lg)" id="budget-total-limit">—</div>
+          </div>
+          <div>
+            <div style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:2px">Spent</div>
+            <div style="font-weight:700;font-size:var(--text-lg);color:var(--warning-400)" id="budget-total-spent">—</div>
+          </div>
+          <div>
+            <div style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:2px">Remaining</div>
+            <div style="font-weight:700;font-size:var(--text-lg);color:var(--success-400)" id="budget-total-rem">—</div>
+          </div>
+          <div>
+            <div style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:2px">Over Budget</div>
+            <div style="font-weight:700;font-size:var(--text-xl);color:var(--danger-400)" id="budget-over-count">0</div>
+          </div>
+          <div>
+            <div style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:2px">Near Limit</div>
+            <div style="font-weight:700;font-size:var(--text-xl);color:var(--warning-400)" id="budget-warning-count">0</div>
+          </div>
+        </div>
+        <div style="margin-top:var(--space-3)">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+            <span style="font-size:var(--text-xs);color:var(--text-muted)">Overall spending</span>
+            <span style="font-size:var(--text-xs);font-weight:700" id="budget-total-pct">0%</span>
+          </div>
+          <div class="progress-bar" style="height:10px;border-radius:var(--radius-full)">
+            <div class="progress-bar-fill success" id="budget-total-bar" style="width:0%;transition:width .6s ease;border-radius:var(--radius-full)"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Budget Cards Grid -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--space-4);margin-bottom:var(--space-6)" id="budget-cards"></div>
+
+      <!-- Detail Table -->
+      <div class="table-container">
+        <div class="table-toolbar">
+          <div class="table-toolbar-left"><h4 style="margin:0;font-size:var(--text-sm);font-weight:600">Category Breakdown</h4></div>
+          <div class="table-toolbar-right"><span class="text-sm text-muted">All categories with budgets</span></div>
+        </div>
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead><tr><th>Category</th><th>Limit</th><th>Spent</th><th>Remaining</th><th>Progress</th><th>Status</th></tr></thead>
+            <tbody id="budget-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         RECURRING EXPENSES SECTION
+         ══════════════════════════════════════════════════════ -->
+    <section class="page-section" id="section-recurring">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Recurring Expenses</h2>
+          <p>Auto-create expenses each month on a fixed day — rent, subscriptions, EMIs</p>
+        </div>
+        <button class="btn btn-primary" onclick="Recurring.openModal()">+ Add Recurring</button>
+      </div>
+
+      <div id="recurring-summary" style="margin-bottom:var(--space-5)"></div>
+
+      <!-- Recurring Table -->
+      <div class="table-container">
+        <div class="table-toolbar">
+          <div class="table-toolbar-left">
+            <h4 style="margin:0;font-size:var(--text-sm);font-weight:600">Recurring Templates</h4>
+          </div>
+          <div class="table-toolbar-right">
+            <span class="text-sm text-muted" id="recurring-count-label"></span>
+          </div>
+        </div>
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead><tr><th>Title</th><th>Amount</th><th>Category</th><th>Schedule</th><th>This Month</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="recurring-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         JOBS / SALARY SECTION
+         ══════════════════════════════════════════════════════ -->
+    <section class="page-section" id="section-jobs">
+      <div class="section-header">
+        <div class="section-title-group"><h2>Salary Jobs</h2><p>Track your monthly salary sources and upcoming pay dates</p></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="Jobs.openModal()">+ Add Job</button>
+        </div>
+      </div>
+      <div id="jobs-summary" style="margin-bottom:var(--space-4)"></div>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:var(--space-4)">
+        <!-- Jobs Table -->
+        <div class="table-container">
+          <div class="table-toolbar">
+            <div class="table-toolbar-left">
+              <div class="table-search"><span class="table-search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input type="text" placeholder="Search jobs…" oninput="Jobs.setSearch(this.value)"></div>
+              <select class="table-filter" onchange="Jobs.setFilterStatus(this.value)"><option value="all">All</option><option value="active">Active</option><option value="inactive">Inactive</option></select>
+            </div>
+            <div class="table-toolbar-right"><span class="text-sm text-muted" id="jobs-count-label"></span></div>
+          </div>
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead><tr><th>Job / Company</th><th>Monthly Salary</th><th>Annual</th><th>Pay Day</th><th>Next Pay</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="jobs-tbody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span class="table-info" id="jobs-info"></span><div class="pagination" id="jobs-pagination"></div></div>
+        </div>
+        <!-- Upcoming -->
+        <div class="card">
+          <h4 style="margin-bottom:var(--space-4);font-size:var(--text-base);display:flex;align-items:center;gap:var(--space-2)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Upcoming Pay Days
+          </h4>
+          <div id="jobs-upcoming"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         WORK BOARDS SECTION
+         ══════════════════════════════════════════════════════ -->
+    <section class="page-section" id="section-work">
+      <div class="section-header">
+        <div class="section-title-group"><h2>Work Boards</h2><p>Task-based client work — add tasks, mark paid when client pays</p></div>
+        <button class="btn btn-primary" onclick="Work.openNewBoard()">+ New Board</button>
+      </div>
+      <div id="work-summary" style="margin-bottom:var(--space-6)"></div>
+      <!-- Active boards grid -->
+      <h3 style="font-size:var(--text-lg);margin-bottom:var(--space-4);display:flex;align-items:center;gap:var(--space-2)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Active Boards
+      </h3>
+      <div class="work-boards-grid" id="work-boards-grid" style="margin-bottom:var(--space-8)"></div>
+      <!-- History -->
+      <h3 style="font-size:var(--text-lg);margin-bottom:var(--space-4);display:flex;align-items:center;gap:var(--space-2)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Payment History
+      </h3>
+      <div class="table-container">
+        <div class="table-toolbar"><div class="table-toolbar-left"><div class="table-search"><span class="table-search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input type="text" placeholder="Search history…" oninput="Work.setHistSearch(this.value)"></div></div><div class="table-toolbar-right"><span class="text-sm text-muted" id="work-hist-info"></span></div></div>
+        <div class="data-table-wrapper"><table class="data-table"><thead><tr><th>Client</th><th>Amount</th><th>Paid On</th><th>Notes</th><th>Actions</th></tr></thead><tbody id="work-hist-tbody"></tbody></table></div>
+        <div class="table-footer"><span class="table-info"></span><div class="pagination" id="work-hist-pagination"></div></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         AI ADVISOR SECTION
+         ══════════════════════════════════════════════════════ -->
+    <section class="page-section" id="section-advisor">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>AI Financial Advisor</h2>
+          <p>Get personalized financial advice powered by Claude AI based on your actual data</p>
+        </div>
+      </div>
+
+      <!-- API Key notice (shown if no key) -->
+      <div id="advisor-key-notice" style="display:none;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:var(--radius-xl);padding:var(--space-4) var(--space-5);margin-bottom:var(--space-5);display:flex;align-items:center;gap:var(--space-3)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--warning-400)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span style="font-size:var(--text-sm)">Add your <strong>Claude API key</strong> in <a href="#" onclick="App.navigateTo('settings')" style="color:var(--primary-400)">Settings</a> to enable AI advice.</span>
+      </div>
+
+      <!-- Advice Categories -->
+      <h3 style="font-size:var(--text-base);font-weight:700;margin-bottom:var(--space-3);display:flex;align-items:center;gap:var(--space-2)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Quick Advice Topics
+      </h3>
+      <div class="advisor-categories-grid" id="advisor-categories"></div>
+
+      <!-- Custom Question -->
+      <div class="advisor-custom-box">
+        <h4 style="font-size:var(--text-base);font-weight:700;margin-bottom:var(--space-1);display:flex;align-items:center;gap:var(--space-2)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Ask a Custom Question
+        </h4>
+        <p style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:var(--space-3)">Ask anything about your finances — Claude has full access to all your data.</p>
+        <div class="advisor-custom-input-row">
+          <textarea class="advisor-custom-textarea" id="advisor-custom-input" placeholder="e.g. How can I pay off my debt in 6 months? Should I take on more projects?" rows="2" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();AIAdvisor.askCustom()}"></textarea>
+          <button class="btn btn-primary" onclick="AIAdvisor.askCustom()" style="flex-shrink:0">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Ask AI
+          </button>
+        </div>
+        <div class="advisor-quick-chips">
+          <button class="advisor-quick-chip" onclick="document.getElementById('advisor-custom-input').value='What is my biggest financial risk right now?';AIAdvisor.askCustom()">Biggest risk?</button>
+          <button class="advisor-quick-chip" onclick="document.getElementById('advisor-custom-input').value='How much should I save each month based on my income?';AIAdvisor.askCustom()">Savings target?</button>
+          <button class="advisor-quick-chip" onclick="document.getElementById('advisor-custom-input').value='Which projects should I prioritize for maximum cash flow?';AIAdvisor.askCustom()">Project priority?</button>
+          <button class="advisor-quick-chip" onclick="document.getElementById('advisor-custom-input').value='Give me a 3-month financial action plan';AIAdvisor.askCustom()">3-month plan</button>
+        </div>
+      </div>
+
+      <!-- Result panel (shown after getting advice) -->
+      <div class="advisor-result-panel" id="advisor-result-panel" style="display:none"></div>
+
+      <!-- Saved Advice -->
+      <h3 style="font-size:var(--text-base);font-weight:700;margin-bottom:var(--space-3);display:flex;align-items:center;gap:var(--space-2)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Saved Advice
+        <span style="font-size:var(--text-xs);color:var(--text-muted);font-weight:400">— click Save Advice on any result to keep it here</span>
+      </h3>
+      <div class="saved-advice-list" id="advisor-saved"></div>
+    </section>
+    <!-- ══════════════════════════════════════════════════════
+         SETTINGS SECTION
+         ══════════════════════════════════════════════════════ -->
+    <section class="page-section" id="section-settings">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Settings</h2>
+          <p>Configure preferences and manage your data</p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Preferences -->
+        <div class="card">
+          <h3 style="margin-bottom:var(--space-5);font-size:var(--text-lg)">Preferences</h3>
+          <div class="form-group">
+            <label class="form-label">Currency</label>
+            <select class="form-control" id="setting-currency">
+              <option value="PKR">PKR — Pakistani Rupee</option>
+              <option value="USD">USD — US Dollar</option>
+              <option value="EUR">EUR — Euro</option>
+              <option value="GBP">GBP — British Pound</option>
+              <option value="INR">INR — Indian Rupee</option>
+              <option value="AED">AED — UAE Dirham</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Currency Symbol</label>
+            <input type="text" class="form-control" id="setting-currency-symbol" maxlength="3">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date Format</label>
+            <select class="form-control" id="setting-date-format">
+              <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+              <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+              <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+              <option value="DD MMM YYYY">DD MMM YYYY</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Opening Balance
+              <span style="font-size:10px;color:var(--text-muted);margin-left:6px">used to calculate Est. Current Balance on Dashboard</span>
+            </label>
+            <input type="number" class="form-control" id="setting-opening-balance" placeholder="0" min="0" step="1">
+          </div>
+          <button class="btn btn-primary" onclick="Settings.saveSettings()">💾 Save Settings</button>
+        </div>
+
+        <!-- Claude AI Configuration -->
+        <div class="ai-key-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3)">
+            <h4 style="margin:0;display:flex;align-items:center;gap:var(--space-2)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/></svg>
+              Claude AI Configuration
+            </h4>
+            <span class="badge badge-success" style="font-size:10px">Claude Haiku 4.5</span>
+          </div>
+
+          <!-- Security badges -->
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-3)">
+            <div style="display:flex;align-items:center;gap:5px;font-size:10px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:var(--radius-full);padding:3px 8px;color:var(--success-400)">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Stored obfuscated — not plain text
+            </div>
+            <div style="display:flex;align-items:center;gap:5px;font-size:10px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:var(--radius-full);padding:3px 8px;color:var(--success-400)">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Only sent to api.anthropic.com
+            </div>
+            <div style="display:flex;align-items:center;gap:5px;font-size:10px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:var(--radius-full);padding:3px 8px;color:var(--success-400)">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Never uploaded to any server
+            </div>
+          </div>
+
+          <p style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:var(--space-3)">Get your API key at <strong>console.anthropic.com</strong> &rarr; API Keys. This app uses the powerful and standard <strong>claude-haiku-4-5</strong> model.</p>
+          <div style="display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap">
+            <input type="password" class="form-control" id="setting-claude-key" placeholder="sk-ant-api03-..." style="flex:1;min-width:200px" autocomplete="off">
+            <button class="btn btn-primary" onclick="Settings.saveApiKey()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Save Key
+            </button>
+            <button class="btn btn-success btn-sm" onclick="Settings.testApiKey()">Test</button>
+            <button class="btn btn-ghost btn-sm" onclick="Settings.clearApiKey()">Clear</button>
+          </div>
+          <p style="font-size:10px;color:var(--text-muted);margin-top:var(--space-2)">
+            Active model: <span id="setting-active-model" style="color:var(--primary-400);font-weight:600">auto-detect (click Test)</span>
+          </p>
+          <p style="font-size:10px;color:var(--text-muted);margin-top:var(--space-1)">
+            <strong>Safe from remote attacks</strong> — this is a local HTML file with no server. Your key is obfuscated in localStorage and only leaves your device when you intentionally trigger an AI request.
+          </p>
+        </div>
+
+
+        <!-- Storage Stats -->
+        <div class="card">
+          <h3 style="margin-bottom:var(--space-5);font-size:var(--text-lg)">Data Statistics</h3>
+          <div style="margin-bottom:var(--space-4)">
+            <div class="flex justify-between text-sm mb-2">
+              <span>Storage Used</span>
+              <span class="font-mono" id="storage-used">0 KB</span>
+            </div>
+            <div class="progress-bar" style="height:8px">
+              <div class="progress-bar-fill primary" id="storage-bar" style="width:0%"></div>
+            </div>
+            <div class="text-xs text-muted mt-1">Used <span id="storage-used-mb">0 MB</span> of ~5 MB localStorage limit</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)">
+            <div style="background:var(--bg-elevated);border-radius:var(--radius-lg);padding:var(--space-3)"><div class="text-xs text-muted">Projects</div><div class="font-bold" id="projects-count-stat">0</div></div>
+            <div style="background:var(--bg-elevated);border-radius:var(--radius-lg);padding:var(--space-3)"><div class="text-xs text-muted">Payments</div><div class="font-bold" id="payments-count-stat">0</div></div>
+            <div style="background:var(--bg-elevated);border-radius:var(--radius-lg);padding:var(--space-3)"><div class="text-xs text-muted">Expenses</div><div class="font-bold" id="expenses-count-stat">0</div></div>
+            <div style="background:var(--bg-elevated);border-radius:var(--radius-lg);padding:var(--space-3)"><div class="text-xs text-muted">Friend Events</div><div class="font-bold" id="friends-count-stat">0</div></div>
+            <div style="background:var(--bg-elevated);border-radius:var(--radius-lg);padding:var(--space-3)"><div class="text-xs text-muted">Liabilities</div><div class="font-bold" id="liab-count-stat">0</div></div>
+            <div style="background:var(--bg-elevated);border-radius:var(--radius-lg);padding:var(--space-3)"><div class="text-xs text-muted">Transactions</div><div class="font-bold" id="txn-count-stat">0</div></div>
+            <div style="background:var(--bg-elevated);border-radius:var(--radius-lg);padding:var(--space-3)"><div class="text-xs text-muted">Budgets</div><div class="font-bold" id="budgets-count-stat">0</div></div>
+            <div style="background:var(--bg-elevated);border-radius:var(--radius-lg);padding:var(--space-3)"><div class="text-xs text-muted">Recurring</div><div class="font-bold" id="recurring-count-stat">0</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export & Backup -->
+      <div class="card" style="margin-top:var(--space-4)">
+        <h3 style="margin-bottom:var(--space-5);font-size:var(--text-lg)">Export &amp; Backup</h3>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="Settings.exportBackup()">Full Backup (JSON)</button>
+          <button class="btn btn-success btn-sm" onclick="Settings.exportAllCSV()">Export All CSV</button>
+          <button class="btn btn-success btn-sm" onclick="Settings.exportAllXLSX()">Export All Excel</button>
+          <button class="btn btn-ghost btn-sm" onclick="Exporter.exportProjects('pdf')">Projects PDF</button>
+        </div>
+      </div>
+
+      <!-- Import -->
+      <div class="card" style="margin-top:var(--space-4)">
+        <h3 style="margin-bottom:var(--space-4);font-size:var(--text-lg)">Import Data</h3>
+        <div class="btn-group">
+          <button class="btn btn-outline-primary" onclick="Settings.triggerImport('json')">Import JSON Backup</button>
+          <button class="btn btn-ghost btn-sm" onclick="Settings.triggerImport('csv')">Import CSV</button>
+          <button class="btn btn-ghost btn-sm" onclick="Settings.triggerImport('xlsx')">Import Excel</button>
+        </div>
+      </div>
+
+      <!-- Sample Data -->
+      <div class="card" style="margin-top:var(--space-4)">
+        <h3 style="margin-bottom:var(--space-4);font-size:var(--text-lg)">🎭 Demo Data</h3>
+        <p class="text-secondary text-sm" style="margin-bottom:var(--space-4)">Load sample data to explore the app's features</p>
+        <button class="btn btn-outline-primary" onclick="Settings.generateSampleData()">🎭 Load Sample Data</button>
+      </div>
+
+      <!-- Danger Zone -->
+      <div class="card" style="margin-top:var(--space-4);border-color:rgba(239,68,68,0.3)">
+        <h3 style="margin-bottom:var(--space-4);font-size:var(--text-lg);color:var(--danger-400)">⚠️ Danger Zone</h3>
+        <div class="btn-group" style="flex-wrap:wrap">
+          <button class="btn btn-outline-danger btn-sm" onclick="Settings.clearCollection('transactions')">Clear Transactions</button>
+          <button class="btn btn-outline-danger btn-sm" onclick="Settings.clearCollection('notifications')">Clear Notifications</button>
+          <button class="btn btn-danger" onclick="Settings.clearAllData()">🗑 Delete All Data</button>
+        </div>
+      </div>
+    </section>
+
+  </main><!-- /main-content -->
+</div><!-- /main-wrapper -->
+
+<!-- ============================================================
+     FLOATING ACTION BUTTON
+     ============================================================ -->
+<button class="fab" id="fab-btn" aria-label="Add new record">+</button>
+
+<!-- ============================================================
+     TOAST CONTAINER
+     ============================================================ -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ============================================================
+     CONFIRM MODAL
+     ============================================================ -->
+<div class="modal-overlay confirm-dialog" id="confirm-modal-overlay">
+  <div class="modal modal-sm">
+    <div class="modal-body" style="text-align:center;padding:var(--space-8) var(--space-6)">
+      <div class="confirm-icon">⚠️</div>
+      <h4 id="confirm-title" style="margin-bottom:var(--space-3)">Confirm Action</h4>
+      <p id="confirm-message" class="text-secondary text-sm">Are you sure?</p>
+    </div>
+    <div class="modal-footer" style="justify-content:center">
+      <button class="btn btn-ghost" id="confirm-cancel-btn">Cancel</button>
+      <button class="btn btn-danger" id="confirm-ok-btn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PROJECT MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="project-modal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3 id="project-modal-title">➕ New Project</h3>
+      <button class="modal-close" onclick="Projects.closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="project-form" onsubmit="return false">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Project Name <span class="required">*</span></label>
+            <input type="text" class="form-control" name="pname" id="proj-name" required placeholder="e.g. E-Commerce Website">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Client Name <span class="required">*</span></label>
+            <input type="text" class="form-control" name="clientName" required placeholder="Client or company name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Total Project Value <span class="required">*</span></label>
+            <div class="input-group has-prefix">
+              <span class="input-prefix">₨</span>
+              <input type="number" class="form-control" name="totalValue" id="proj-totalValue" required min="0" step="any" placeholder="0">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Amount Received</label>
+            <div class="input-group has-prefix">
+              <span class="input-prefix">₨</span>
+              <input type="number" class="form-control" name="amountReceived" id="proj-received" min="0" step="any" placeholder="0">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Remaining Amount</label>
+            <div style="padding:10px 14px;background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);font-size:var(--text-sm)">
+              <span id="proj-remaining-display" class="font-mono text-warning">₨ 0</span>
+              <span style="float:right;color:var(--text-muted)" id="proj-progress-display">0%</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select class="form-control" name="status">
+              <option value="pending">Pending</option>
+              <option value="in-progress">In Progress</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Start Date</label>
+            <input type="date" class="form-control" name="startDate">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Deadline</label>
+            <input type="date" class="form-control" name="deadline">
+          </div>
+          <div class="form-group col-span-2">
+            <label class="form-label">Notes</label>
+            <textarea class="form-control" name="notes" rows="3" placeholder="Additional notes about this project…"></textarea>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="Projects.closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="Projects.save()">💾 Save Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT DETAIL MODAL -->
+<div class="modal-overlay" id="project-detail-modal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3>📁 Project Details</h3>
+      <button class="modal-close" onclick="Projects.closeDetailModal()">✕</button>
+    </div>
+    <div class="modal-body" id="project-detail-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="Projects.closeDetailModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAYMENT MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="payment-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="payment-modal-title">💰 Record Payment</h3>
+      <button class="modal-close" onclick="Payments.closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="payment-form" onsubmit="return false">
+        <div class="form-group">
+          <label class="form-label">Project <span class="required">*</span></label>
+          <select class="form-control" name="pay-project" id="pay-project" required></select>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Amount <span class="required">*</span></label>
+            <div class="input-group has-prefix">
+              <span class="input-prefix">₨</span>
+              <input type="number" class="form-control" name="pay-amount" id="pay-amount" required min="0" step="any">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Payment Date <span class="required">*</span></label>
+            <input type="date" class="form-control" name="pay-date" id="pay-date" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Payment Method</label>
+            <select class="form-control" name="pay-method" id="pay-method"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Reference Number</label>
+            <input type="text" class="form-control" name="pay-reference" id="pay-reference" placeholder="Auto-generated">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes</label>
+          <textarea class="form-control" name="pay-notes" id="pay-notes" rows="2" placeholder="Payment notes…"></textarea>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="Payments.closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="Payments.save()">💾 Save Payment</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     EXPENSE MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="expense-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="expense-modal-title">💸 New Expense</h3>
+      <button class="modal-close" onclick="Expenses.closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="expense-form" onsubmit="return false">
+        <div class="form-group">
+          <label class="form-label">Expense Title <span class="required">*</span></label>
+          <input type="text" class="form-control" name="exp-title" id="exp-title" required placeholder="e.g. Team Lunch">
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Amount <span class="required">*</span></label>
+            <div class="input-group has-prefix">
+              <span class="input-prefix">₨</span>
+              <input type="number" class="form-control" name="exp-amount" id="exp-amount" required min="0" step="any">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date <span class="required">*</span></label>
+            <input type="date" class="form-control" name="exp-date" id="exp-date" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="form-control" name="exp-category" id="exp-category"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" name="exp-description" id="exp-description" rows="2" placeholder="What was this expense for?"></textarea>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="Expenses.closeModal()">Cancel</button>
+      <button class="btn btn-danger" onclick="Expenses.save()">💾 Save Expense</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     FRIENDS EVENT MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="friends-modal">
+  <div class="modal modal-xl">
+    <div class="modal-header">
+      <h3 id="friends-modal-title">👥 New Shared Expense</h3>
+      <button class="modal-close" onclick="Friends.closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="friends-form" onsubmit="return false">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Event Name <span class="required">*</span></label>
+            <input type="text" class="form-control" name="friend-event-name" id="friend-event-name" required placeholder="e.g. Lahore Trip">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Event Date <span class="required">*</span></label>
+            <input type="date" class="form-control" name="friend-event-date" id="friend-event-date" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Total Expense <span class="required">*</span></label>
+            <div class="input-group has-prefix">
+              <span class="input-prefix">₨</span>
+              <input type="number" class="form-control" name="friend-total-expense" id="friend-total-expense" required min="0" step="any" oninput="Friends.updateAutoShare()">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <input type="text" class="form-control" name="friend-description" id="friend-description" placeholder="What was this expense for?">
+          </div>
+        </div>
+
+        <!-- Participants -->
+        <div style="margin-top:var(--space-4)">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3)">
+            <label class="form-label" style="margin:0">Participants</label>
+            <div style="display:flex;align-items:center;gap:var(--space-3)">
+              <span class="text-xs text-muted">Total Paid: <span id="friend-total-paid-display" class="font-mono text-success font-semibold">₨ 0</span></span>
+            </div>
+          </div>
+          <!-- Column headers -->
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 28px;gap:var(--space-2);margin-bottom:var(--space-2);padding:0 var(--space-4)">
+            <div class="text-xs text-muted font-semibold">Name *</div>
+            <div class="text-xs text-muted font-semibold">Amount Paid</div>
+            <div class="text-xs text-muted font-semibold">Share (auto if blank)</div>
+            <div></div>
+          </div>
+          <div class="dynamic-rows" id="participants-container"></div>
+          <button type="button" class="add-row-btn mt-2" onclick="Friends.addParticipantRow()">+ Add Participant</button>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="Friends.closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="Friends.save()">💾 Save Event</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     LIABILITY MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="liab-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="liab-modal-title">📤 Add Record</h3>
+      <button class="modal-close" onclick="Liabilities.closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="liab-form" onsubmit="return false">
+        <div class="form-group">
+          <label class="form-label">Person Name <span class="required">*</span></label>
+          <input type="text" class="form-control" name="liab-person" id="liab-person" required placeholder="Who do you owe / who owes you?">
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Amount <span class="required">*</span></label>
+            <div class="input-group has-prefix">
+              <span class="input-prefix">₨</span>
+              <input type="number" class="form-control" name="liab-amount" id="liab-amount" required min="0" step="any">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date <span class="required">*</span></label>
+            <input type="date" class="form-control" name="liab-date" id="liab-date" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Due Date</label>
+            <input type="date" class="form-control" name="liab-due-date" id="liab-due-date">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select class="form-control" name="liab-status" id="liab-status"></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Reason</label>
+          <textarea class="form-control" name="liab-reason" id="liab-reason" rows="2" placeholder="Why do you owe / lend this money?"></textarea>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="Liabilities.closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="Liabilities.save()">💾 Save Record</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT — Core (order matters)
+     ============================================================ -->
+
+  <script src="js/store.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/export.js"></script>
+<!-- Modules -->
+<script src="js/modules/dashboard.js"></script>
+<script src="js/modules/projects.js"></script>
+<script src="js/modules/payments.js"></script>
+<script src="js/modules/expenses.js"></script>
+<script src="js/modules/friends.js"></script>
+<script src="js/modules/liabilities.js"></script>
+<script src="js/modules/transactions.js"></script>
+<script src="js/modules/reports.js"></script>
+<script src="js/modules/calendar.js"></script>
+<script src="js/modules/settings.js"></script>
+<!-- App Bootstrap -->
+<script src="js/modules/budget.js"></script>
+<script src="js/modules/recurring.js"></script>
+<script src="js/modules/jobs.js"></script>
+  <script src="js/modules/work.js"></script>
+  <script src="js/modules/ai.js"></script>
+  <script src="js/modules/advisor.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- ── Jobs Modal ───────────────────────────────────────── -->
+  <div class="modal-overlay" id="jobs-modal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="jobs-modal-title">Add Salary Job</h3>
+        <button class="modal-close" onclick="Jobs.closeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Job Title *</label><input type="text" class="form-control" id="jm-title" placeholder="e.g. Software Engineer"></div>
+          <div class="form-group"><label class="form-label">Company</label><input type="text" class="form-control" id="jm-company" placeholder="Company name"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Gross Monthly Salary *</label><input type="number" class="form-control" id="jm-salary" placeholder="0" min="0" oninput="Jobs.updateNetPreview()"></div>
+          <div class="form-group"><label class="form-label">Pay Day (1-31) *</label><input type="number" class="form-control" id="jm-payday" placeholder="1" min="1" max="31" value="1"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Tax Deduction</label><input type="number" class="form-control" id="jm-tax" placeholder="0" min="0" oninput="Jobs.updateNetPreview()"></div>
+          <div class="form-group"><label class="form-label">Other Deductions</label><input type="number" class="form-control" id="jm-deductions" placeholder="0" min="0" oninput="Jobs.updateNetPreview()"></div>
+        </div>
+        <!-- Net take-home preview -->
+        <div id="jm-net-preview" style="background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);border-radius:var(--radius-lg);padding:var(--space-3) var(--space-4);margin-bottom:var(--space-3);font-size:var(--text-sm);display:none">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="color:var(--text-muted)">Net Take-Home:</span>
+            <span id="jm-net-amount" style="font-weight:700;font-size:var(--text-lg);color:var(--success-400)">—</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Start Date</label><input type="date" class="form-control" id="jm-start"></div>
+          <div class="form-group" style="justify-content:center">
+            <label class="form-label">Active</label>
+            <label style="display:flex;align-items:center;gap:var(--space-2);margin-top:var(--space-2)"><input type="checkbox" id="jm-active" checked style="width:16px;height:16px;accent-color:var(--primary-500)"> <span style="font-size:var(--text-sm)">Job is active</span></label>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Notes</label><textarea class="form-control" id="jm-notes" rows="2" placeholder="Optional notes"></textarea></div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-ghost" onclick="Jobs.closeModal()">Cancel</button><button class="btn btn-primary" onclick="Jobs.save()">Save Job</button></div>
+    </div>
+  </div>
+
+  <!-- ── Budget Modal ─────────────────────────────────────── -->
+  <div class="modal-overlay" id="budget-modal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="budget-modal-title">📊 Set Budget Limit</h3>
+        <button class="modal-close" onclick="Budget.closeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Category *</label>
+          <select class="form-control" id="bm-category"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Monthly Limit *</label>
+          <input type="number" class="form-control" id="bm-limit" placeholder="e.g. 20000" min="1">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes (optional)</label>
+          <textarea class="form-control" id="bm-notes" rows="2" placeholder="Optional note about this budget"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="Budget.closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="Budget.save()">💾 Save Budget</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Recurring Expense Modal ───────────────────────────── -->
+  <div class="modal-overlay" id="rec-modal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="rec-modal-title">🔁 Add Recurring Expense</h3>
+        <button class="modal-close" onclick="Recurring.closeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Title *</label>
+          <input type="text" class="form-control" id="rm-title" placeholder="e.g. Monthly Rent, Netflix, Electricity">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Amount *</label>
+            <input type="number" class="form-control" id="rm-amount" placeholder="0" min="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Day of Month * <span style="font-size:10px;color:var(--text-muted)">(1–28)</span></label>
+            <input type="number" class="form-control" id="rm-day" placeholder="1" min="1" max="28" value="1">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="form-control" id="rm-category"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes (optional)</label>
+          <textarea class="form-control" id="rm-notes" rows="2" placeholder="e.g. Automatically debited from account"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="Recurring.closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="Recurring.save()">💾 Save Template</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Work Board Modal ───────────────────────────────────── -->
+  <div class="modal-overlay" id="work-modal">
+    <div class="modal modal-sm">
+      <div class="modal-header"><h3>New Work Board</h3><button class="modal-close" onclick="Work.closeModal()">×</button></div>
+      <div class="modal-body">
+        <div class="form-group"><label class="form-label">Client Name *</label><input type="text" class="form-control" id="wm-client" placeholder="Client or company name"></div>
+        <div class="form-group"><label class="form-label">Notes (optional)</label><textarea class="form-control" id="wm-notes" rows="2" placeholder="Project scope, agreement details…"></textarea></div>
+        <p style="font-size:var(--text-xs);color:var(--text-muted);margin-top:var(--space-2)">You can add tasks and prices after creating the board.</p>
+      </div>
+      <div class="modal-footer"><button class="btn btn-ghost" onclick="Work.closeModal()">Cancel</button><button class="btn btn-primary" onclick="Work.saveNewBoard()">Create Board</button></div>
+    </div>
+  </div>
+
+
+</body>
+</html>
