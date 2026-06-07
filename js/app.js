@@ -322,12 +322,18 @@ async function handleLogout() {
 
 // ── Start app when DOM ready ──────────────────────────────────
 document.addEventListener('DOMContentLoaded', async () => {
-  // Show logout button if running via authenticated server
+  // Show user chip + logout when authenticated via server
   try {
     const me = await fetch('/api/me').then(r => r.json());
     if (me.authenticated) {
-      const btn = document.getElementById('logout-btn');
-      if (btn) btn.style.display = 'flex';
+      const chip     = document.getElementById('topbar-user');
+      const nameEl   = document.getElementById('topbar-username');
+      const avatarEl = document.getElementById('topbar-avatar');
+      if (chip)     chip.style.display   = 'flex';
+      if (nameEl)   nameEl.textContent   = me.username || 'User';
+      if (avatarEl) avatarEl.textContent = (me.username || 'U')[0].toUpperCase();
+      // Make available globally for modules
+      window._currentUser = { username: me.username, role: me.role, userId: me.userId };
     }
   } catch(e) { /* file:// mode — no server */ }
 
