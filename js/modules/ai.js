@@ -151,6 +151,8 @@ Rules:
     const res  = await fetch('/api/claude', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
     const data = await res.json();
     if (res.status === 400 && data?.error?.type === 'no_key') throw new Error('no_server_key');
+    // 401 = session expired — fall through to direct browser call
+    if (res.status === 401) throw new Error('session_expired');
     if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
     return _parseResponse(data);
   }
@@ -159,7 +161,7 @@ Rules:
   async function _callDirect(body) {
     const apiKey = _getApiKey();
     if (!apiKey) return {
-      message: 'No API key found. Go to Settings → Claude AI to add your key, or set CLAUDE_API_KEY in your .env file and restart the server.',
+      message: 'Session expired and no browser key found. Please sign out and sign back in — the server key will work again after re-login.',
       actions: []
     };
     const res  = await fetch(API_URL, {
@@ -196,15 +198,21 @@ Rules:
       try {
         return await _callProxy(body);
       } catch(err) {
-        if (err.message === 'no_server_key' || err.message?.includes('Failed to fetch') || err.message?.includes('NetworkError')) {
+        // No server key, network error, or session expired → try direct browser call
+        if (
+          err.message === 'no_server_key'  ||
+          err.message === 'session_expired' ||
+          err.message?.includes('Failed to fetch') ||
+          err.message?.includes('NetworkError')
+        ) {
           useDirect = true; break;
         }
         if (err.message?.toLowerCase().includes('model')) { continue; }
-        return { message: `API error: ${err.message}`, actions: [] };
+        return { message: `Claude error: ${err.message}`, actions: [] };
       }
     }
 
-    if (!useDirect) return { message: 'All Claude models failed. Test your key in Settings.', actions: [] };
+    if (!useDirect) return { message: 'Request failed. Please refresh and try again.', actions: [] };
 
     // Direct API fallback
     for (const model of models) {
